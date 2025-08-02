@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz HTML e CSS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<style>
+  body {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: black;
+    margin: 20px;
+    border: 20px;
+    padding: 20px;
+    color: aqua;
+  }
+
+  h1 {
+    text-align: center;
+  }
+
+  #pergunta1 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 300px;
+  }
+
+  button {
+    font-weight: bold;
+    height: 50px;
+    border: 15px;
+  }
+
+  .controls {
+    padding-top: 1rem;
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-columns: 1fr 2fr;
+    gap: 0.7rem;
+  }
+
+  label {
+    font-size: 0.8rem;
+    justify-self: end;
+  }
+
+  input[type="reset"],
+  input[type="submit"] {
+    width: 5rem;
+    justify-self: end;
+  }
+
+  input[type="reset"] {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  input[type="submit"] {
+    grid-column: 2;
+    grid-row: 3;
+  }
+</style>
+
+<body>
+  <h1>Quiz: HTML e CSS</h1>
+  <p>1. Qual a tag que usamos para inserir uma imagem em HTML?</p>
+  <div id="pergunta1">
+    <button id="a1" onclick="vperg1(this,'a1')">a)&lt;div&gt;</button>
+    <button id="b1" onclick="vperg1(this,'b1')">b)&lt;link&gt;</button>
+    <button id="c1" onclick="vperg1(this,'c1')">c)&lt;img&gt;</button>
+    <button id="d1" onclick="vperg1(this,'d1')">d)&lt;image&gt;</button>
+  </div>
+  <p id="resp1"></p>
+
+  <h1>Quiz: HTML e CSS</h1>
+  <p>2. Qual propriedade do CSS altera a cor do texto?</p>
+  <div id="pergunta2">
+    <button id="a2" onclick="vperg2(this,'a2')">a)&lt;background&gt;</button>
+    <button id="b2" onclick="vperg2(this,'b2')">b)&lt;color&gt;</button>
+    <button id="c2" onclick="vperg2(this,'c2')">c)&lt;font&gt;</button>
+    <button id="d2" onclick="vperg2(this,'d2')">d)&lt;text-color&gt;</button>
+  </div>
+  <p id="resp2"></p>
+
+  <h1>Quiz: HTML e CSS</h1>
+  <p>3. O HTML é uma linguagem de programação?</p>
+  <div id="pergunta3">
+    <button id="a3" onclick="vperg3(this,'a3')">a)&lt;sim&gt;</button>
+    <button id="b3" onclick="vperg3(this,'b3')">b)&lt;Não&gt;</button>
+    <button id="c3" onclick="vperg3(this,'c3')">c)&lt;...&gt;</button>
+    <button id="d3" onclick="vperg3(this,'d3')">d)&lt;oque é Linguagens de Programação?&gt;</button>
+  </div>
+  <p id="resp3"></p>
+
+  <button class="limpar" onclick="limpar()">Reset</button>
+
+  <script>
+    function vperg1(botaoClicado, opcaoSelecionado) {
+      if (opcaoSelecionado == 'c1') {
+        document.getElementById('c1').style.backgroundColor = "green";
+        document.getElementById('resp1').innerHTML = "Acertou, boa";
+      } else {
+        document.getElementById('c1').style.backgroundColor = "green";
+        botaoClicado.style.backgroundColor = "red";
+        document.getElementById('resp1').innerHTML = "Errou, Melhore";
+      }
+    }
+
+    function vperg2(botaoClicado, opcaoSelecionado) {
+      if (opcaoSelecionado == 'b2') {
+        document.getElementById('b2').style.backgroundColor = "green";
+        document.getElementById('resp2').innerHTML = "Acertou, boa";
+      } else {
+        document.getElementById('b2').style.backgroundColor = "green";
+        botaoClicado.style.backgroundColor = "red";
+        document.getElementById('resp2').innerHTML = "Errou, Melhore";
+      }
+    }
+
+    function vperg3(botaoClicado, opcaoSelecionado) {
+      if (opcaoSelecionado == 'a3') {
+        document.getElementById('a3').style.backgroundColor = "green";
+        document.getElementById('resp3').innerHTML = "Acertou, boa";
+      } else {
+        document.getElementById('a3').style.backgroundColor = "green";
+        botaoClicado.style.backgroundColor = "red";
+        document.getElementById('resp3').innerHTML = "Errou, Melhore";
+      }
+    }
+
+    function limpar() {
+      document.getElementById("resp1").innerHTML = "";
+      document.getElementById("resp2").innerHTML = "";
+      document.getElementById("resp3").innerHTML = "";
+
+      const botoes = ["a1", "b1", "c1", "d1", "a2", "b2", "c2", "d2", "a3", "b3", "c3", "d3"];
+
+      botoes.forEach(id => {
+        const botao = document.getElementById(id);
+        if (botao) {
+          botao.style.backgroundColor = "";
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>
